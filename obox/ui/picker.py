@@ -239,17 +239,17 @@ class PickerDialog(QDialog):
     def _stylesheet(self) -> str:
         return f"""
         QDialog#obox-picker {{ background: {palette.BACKGROUND}; }}
-        QFrame#picker-card {{ background: {palette.SURFACE}; border: 1px solid {palette.LINE}; border-radius: 6px; }}
+        QFrame#picker-card {{ background: {palette.SURFACE}; border: 1px solid {palette.LINE}; border-radius: {palette.RADIUS_CARD}px; }}
         QFrame#picker-footer {{ border-top: 1px solid {palette.LINE}; }}
-        QPushButton#picker-nav {{ background: transparent; border: none; border-radius: 4px; color: {palette.TEXT}; font-size: 15px; }}
+        QPushButton#picker-nav {{ background: transparent; border: none; border-radius: {palette.RADIUS_CONTROL}px; color: {palette.TEXT}; font-size: 15px; }}
         QPushButton#picker-nav:hover {{ background: {palette.SURFACE_MUTED}; }}
         QPushButton#picker-link {{ background: transparent; border: none; color: {palette.ACCENT}; padding: 4px 6px; }}
-        QPushButton#picker-link:hover {{ background: {palette.ACCENT_SOFT}; border-radius: 4px; }}
-        QLineEdit#picker-edit, QComboBox#picker-combo {{ background: {palette.SURFACE}; border: 1px solid {palette.INPUT_BORDER};
-            border-radius: 4px; padding: 0 10px; color: {palette.TEXT}; selection-background-color: {palette.ACCENT}; }}
+        QPushButton#picker-link:hover {{ background: {palette.ACCENT_SOFT}; border-radius: {palette.RADIUS_CONTROL}px; }}
+        QLineEdit#picker-edit, QComboBox#picker-combo {{ background: {palette.SURFACE}; border: 1px solid {palette.LINE};
+            border-radius: {palette.RADIUS_CONTROL}px; padding: 0 10px; color: {palette.TEXT}; selection-background-color: {palette.ACCENT}; }}
         QLineEdit#picker-edit:focus, QComboBox#picker-combo:focus {{ border: 1px solid {palette.ACCENT}; }}
         QListWidget#picker-side {{ background: transparent; border: none; outline: none; }}
-        QListWidget#picker-side::item {{ height: 32px; border-radius: 4px; padding-left: 8px; color: {palette.TEXT}; }}
+        QListWidget#picker-side::item {{ height: 32px; border-radius: {palette.RADIUS_CONTROL}px; padding-left: 8px; color: {palette.TEXT}; }}
         QListWidget#picker-side::item:hover {{ background: {palette.SURFACE_MUTED}; }}
         QListWidget#picker-side::item:selected {{ background: {palette.ACCENT_SOFT}; color: {palette.ACCENT}; }}
         QTreeWidget#picker-tree {{ background: transparent; border: none; outline: none; }}
@@ -258,10 +258,10 @@ class PickerDialog(QDialog):
         QTreeWidget#picker-tree::item:selected {{ background: {palette.ACCENT_SOFT}; color: {palette.TEXT}; }}
         QHeaderView::section {{ background: transparent; border: none; border-bottom: 1px solid {palette.LINE};
             color: {palette.TEXT_MUTED}; font-size: 12px; padding: 6px 8px; }}
-        QPushButton#picker-button {{ background: {palette.SURFACE}; border: 1px solid {palette.INPUT_BORDER};
-            border-radius: 4px; color: {palette.TEXT}; }}
+        QPushButton#picker-button {{ background: {palette.SURFACE}; border: 1px solid {palette.LINE};
+            border-radius: {palette.RADIUS_CONTROL}px; color: {palette.TEXT}; }}
         QPushButton#picker-button:hover {{ background: {palette.SURFACE_MUTED}; }}
-        QPushButton#picker-primary {{ background: {palette.ACCENT}; border: none; border-radius: 4px;
+        QPushButton#picker-primary {{ background: {palette.ACCENT}; border: none; border-radius: {palette.RADIUS_CONTROL}px;
             color: {palette.ACCENT_TEXT}; font-weight: 500; }}
         QPushButton#picker-primary:hover {{ background: {palette.ACCENT}; }}
         QLabel#picker-label, QLabel#picker-status {{ color: {palette.TEXT_MUTED}; font-size: 12px; }}

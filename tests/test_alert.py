@@ -43,7 +43,8 @@ def test_bottom_offset(qapp) -> None:
 def test_type_colors(qapp) -> None:
     alert, _ = _build(qapp, '<Alert id="a" type="error" position="top" offset="16" text="错了" />')
     style = alert.widget.styleSheet()
-    assert "#fde8e7" in style and "#d93026" in style
+    assert "#b8554e" in style
+    assert "rgba(184, 85, 78, 0.14)" in style
 
 
 def test_invalid_type_rejected(qapp) -> None:

@@ -52,12 +52,12 @@ class SwitchWidget(QAbstractButton):
         )
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(track)
-        radius = self.height() / 2
+        radius = palette.RADIUS_CONTROL
         painter.drawRoundedRect(QRectF(0, 0, self.width(), self.height()), radius, radius)
         knob = max(12.0, self.height() - 4.0)
         x = 2 + (self.width() - knob - 4) * fraction
         painter.setBrush(color(palette.SURFACE))
-        painter.drawEllipse(QRectF(x, (self.height() - knob) / 2, knob, knob))
+        painter.drawRoundedRect(QRectF(x, (self.height() - knob) / 2, knob, knob), radius, radius)
 
 
 class SwitchComponent(Component):

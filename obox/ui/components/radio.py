@@ -46,12 +46,14 @@ class RadioWidget(QAbstractButton):
         fraction = self._progress
         painter.setPen(QPen(color(palette.ACCENT) if fraction > 0.4 else color(palette.LINE), 2 if fraction > 0.4 else 1))
         painter.setBrush(color(palette.SURFACE))
-        painter.drawRoundedRect(circle, 2, 2)
+        painter.drawRoundedRect(circle, palette.RADIUS_CONTROL, palette.RADIUS_CONTROL)
         if fraction > 0:
             inset = 9 - 4 * fraction
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(color(palette.ACCENT))
-            painter.drawRoundedRect(circle.adjusted(inset, inset, -inset, -inset), 1, 1)
+            painter.drawRoundedRect(
+                circle.adjusted(inset, inset, -inset, -inset), palette.RADIUS_CONTROL, palette.RADIUS_CONTROL
+            )
         painter.setPen(color(palette.TEXT))
         painter.drawText(
             QRect(26, 0, self.width() - 26, self.height()),

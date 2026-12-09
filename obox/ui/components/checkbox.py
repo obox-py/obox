@@ -54,7 +54,7 @@ class CheckBoxWidget(QAbstractButton):
         border = QColor(color(palette.LINE))
         painter.setPen(QPen(border if fraction < 0.5 else active, 1))
         painter.setBrush(fill)
-        painter.drawRoundedRect(box, 2, 2)
+        painter.drawRoundedRect(box, palette.RADIUS_CONTROL, palette.RADIUS_CONTROL)
         if fraction > 0:
             painter.setOpacity(fraction)
             painter.setPen(QPen(QColor("#ffffff"), 2))

@@ -1,21 +1,22 @@
-"""提醒条：半透明浅色底 + 白色文字，可配 top/bottom 与 offset。"""
+"""提醒条：语义色淡底 + 正文色文字，可配 top/bottom 与 offset。"""
 
 from __future__ import annotations
 
 from typing import Any
 
 from obox.qt import QEvent, QObject, Qt
-from obox.qt import QColor
-from obox.qt import QGraphicsDropShadowEffect, QGraphicsOpacityEffect, QHBoxLayout, QLabel, QWidget
+from obox.qt import QGraphicsOpacityEffect, QHBoxLayout, QLabel, QWidget
 
 from .. import palette
-from .base import Component, animate
+from .base import Component, animate, color
 
+# 底色由语义色按 TINT 透明度铺在页面底上，两套主题只换语义色，不另存浅色值
 _TYPES = {
-    "info": ("#eaf1fe", "#2f6bee", "i"),
-    "warn": ("#fff7e6", "#ff9a2e", "!"),
-    "error": ("#fde8e7", "#d93026", "×"),
+    "info": ("ACCENT", "i"),
+    "warn": ("WARNING", "!"),
+    "error": ("DANGER", "×"),
 }
+_TINT = 0.14
 _POSITIONS = {"top", "bottom"}
 
 
@@ -52,7 +53,10 @@ class AlertComponent(Component):
         self._position = position
         self._offset = int(attrs.get("offset", "24"))
         self._text = attrs.get("text", "")
-        background, accent, glyph = _TYPES[kind]
+        accent_key, glyph = _TYPES[kind]
+        tint = color(getattr(palette, accent_key))
+        accent = tint.name()
+        background = f"rgba({tint.red()}, {tint.green()}, {tint.blue()}, {_TINT})"
 
         widget = QWidget()
         widget.setObjectName(self.id)
@@ -65,7 +69,7 @@ class AlertComponent(Component):
         badge.setFixedSize(20, 20)
         badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
         badge.setStyleSheet(
-            f"background: {accent}; color: #ffffff; border-radius: 2px;"
+            f"background: {accent}; color: #ffffff; border-radius: {palette.RADIUS_CONTROL}px;"
             " font-size: 12px; font-weight: 700;"
         )
         layout.addWidget(badge, 0, Qt.AlignmentFlag.AlignTop)
@@ -73,15 +77,11 @@ class AlertComponent(Component):
         self._label = QLabel(self._text, widget)
         self._label.setWordWrap(True)
         self._label.setStyleSheet(f"color: {palette.TEXT}; font-size: 14px; background: transparent;")
-        shadow = QGraphicsDropShadowEffect(self._label)
-        shadow.setBlurRadius(6)
-        shadow.setColor(QColor(0, 0, 0, 120))
-        shadow.setOffset(0, 1)
-        self._label.setGraphicsEffect(shadow)
         layout.addWidget(self._label, 1)
 
         widget.setStyleSheet(
-            f"#{self.id} {{ background: {background}; border: 1px solid {accent}; border-radius: 2px; }}"
+            f"#{self.id} {{ background: {background}; border: 1px solid {accent};"
+            f" border-radius: {palette.RADIUS_CONTROL}px; }}"
         )
         self._effect = QGraphicsOpacityEffect(widget)
         self._effect.setOpacity(0.0)

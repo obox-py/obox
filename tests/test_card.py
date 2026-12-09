@@ -7,6 +7,7 @@ from obox.qt import QColor
 from obox.qt import QTest
 from obox.qt import QLabel
 
+from obox.ui import palette
 from obox.ui.builder import Builder
 from obox.ui.parser import parse_fragment
 from obox.ui.registry import ComponentRegistry
@@ -70,4 +71,4 @@ def test_selected_card_fill_changes(qapp) -> None:
     picked_image = card.widget.grab().toImage()
     picked = QColor.fromRgba(picked_image.pixel(4, picked_image.height() - 4)).name()
     assert plain == "#ffffff"
-    assert picked == "#eaf1fe"
+    assert picked == QColor(palette.ACCENT_SOFT).name()

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import logging
 import shutil
 import sys
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Any
 
@@ -57,6 +59,7 @@ from .i18n import (
     normalize_language,
     parse_document,
 )
+from .runtime import is_installed
 from .runtime import resolve as resolve_paths
 from .oml import OmlError, is_oml, load_oml
 from .core import autostart
@@ -84,6 +87,25 @@ from .ui.template import ViewHandle
 
 DEFAULT_VIEW = "app.main"
 APP_USER_MODEL_ID = "obox.desktop"
+LOGGER = logging.getLogger("obox")
+
+
+def configure_logging(data_dir: Path) -> Path:
+    """把运行期日志落到数据目录，安装态出问题时能拿到原因。"""
+    logs = Path(data_dir) / "logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    path = logs / "obox.log"
+    root = logging.getLogger()
+    for handler in root.handlers:
+        if getattr(handler, "baseFilename", "") == str(path):
+            return path
+    handler = RotatingFileHandler(path, maxBytes=1_000_000, backupCount=3, encoding="utf-8")
+    handler.setFormatter(
+        logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+    )
+    root.addHandler(handler)
+    root.setLevel(logging.INFO)
+    return path
 
 
 def apply_app_user_model_id() -> None:
@@ -216,12 +238,30 @@ class OboxApp:
         if icon_path.exists():
             self.window.set_window_icon(str(icon_path))
         self.window.show()
+        LOGGER.info(
+            "主题套件=%s 主题根=%s 系统扩展根=%s 用户扩展根=%s",
+            self.theme_name,
+            self.themes_root,
+            self.extensions_root,
+            self.data_dir / "extensions",
+        )
+        self._check_extension_roots()
         self.window.close_requested.connect(self._on_close_requested)
         self._sync_disabled_file()
         self.supervisor.start()
         self._watch_extensions()
         self._setup_tray()
         self._sync_autostart()
+
+    def _check_extension_roots(self) -> None:
+        """安装态的系统扩展目录必须存在；缺失时让用户看见路径而不是空列表。"""
+        missing: list[str] = []
+        if is_installed() and not self.extensions_root.is_dir():
+            missing.append(str(self.extensions_root))
+        for path in missing:
+            LOGGER.error("系统扩展目录不存在：%s", path)
+        if missing:
+            self.window.notify_warning(self._t("notify.extensions.missing"), missing[0])
 
     def _sync_autostart(self) -> None:
         """配置里开着自启动但注册表没有（被外部清理过）时补写一次。"""
@@ -362,7 +402,7 @@ class OboxApp:
         self.window.set_title_button_colors(
             getattr(provider, "title_muted", getattr(provider, "icon_muted", "#4e5969")),
             getattr(provider, "title_active", getattr(provider, "icon_active", "#1d2129")),
-            getattr(provider, "danger", "#d93026"),
+            getattr(provider, "danger", "#b8554e"),
         )
         self._apply_tray_styles()
         if hasattr(self, "window_api"):
@@ -472,6 +512,10 @@ class OboxApp:
             self.window.notify_warning(self._t("notify.host"), detail)
 
     def _on_extensions_ready(self, payload: dict[str, Any]) -> None:
+        for item in payload.get("extensions", []):
+            LOGGER.info(
+                "扩展 %s：%s（origin=%s）", item.get("id"), item.get("status"), item.get("origin")
+            )
         for extension_id, entries in (payload.get("i18n") or {}).items():
             for entry_id, values in entries.items():
                 try:
@@ -1721,6 +1765,8 @@ def run(
         return 0
     instance.listen()
     paths = resolve_paths()
+    log_path = configure_logging(paths.data_dir)
+    LOGGER.info("obox %s 启动：program_dir=%s data_dir=%s 日志=%s", __version__, paths.program_dir, paths.data_dir, log_path)
     project_root = paths.program_dir
     try:
         obox_app = OboxApp(

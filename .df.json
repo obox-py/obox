@@ -1,0 +1,12 @@
+{
+  "plugins": [
+    "df-chinese",
+    "df-cheap-talk",
+    "df-simple",
+    "df-git"
+  ],
+  "git": {
+    "master": "main",
+    "dev": "dev"
+  }
+}

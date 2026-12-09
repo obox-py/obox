@@ -113,7 +113,7 @@ uv run obox --theme dark                        # 临时用 dark 启动
 
 启动时 obox 扫描 .theme 下的套件，按 .obox/config.json 的 theme 字段选一套（缺省 light）；缺 pyd 或清单直接报错退出。设置界面里的切换留待后续版本，当前用配置或命令行参数。
 
-视觉取向：低饱和配色、默认不描边、控件圆角 10、卡片 16、视图边距 20、组件间距 16、控件高 38；light 走暖白纸感，dark 走深中性灰。间距与色板都由套件提供，换套件即换节奏。
+视觉取向：扁平而柔和——不使用投影，圆角只有 2（控件与卡片）、视图边距 20、组件间距 16、控件高 32；静态描边统一取 `LINE`，状态反馈用底色；主色与语义色饱和度压在 63% 以下（主色 #4f72c4 / #6e93d8）。light 走暖白纸感，dark 走深中性灰。间距与色板都由套件提供，换套件即换节奏。
 
 字体：每套套件自带 HarmonyOS_Sans_SC.ttf（放在 theme/{name}/fonts，构建时复制到 .theme/{name}/fonts），启动时注册，不依赖系统安装；字体许可见同目录 LICENSE.txt。
 
@@ -203,7 +203,9 @@ uv run python scripts/build_installer.py           # NSIS → dist/obox-{version
 
 安装包只有一个，运行后先选范围（所有用户 / 仅为我安装），再在目录页改路径：所有用户默认 `Program Files\obox` 且需要管理员，当前用户默认 `%LOCALAPPDATA%\Programs\obox` 且不需要提权。
 
-安装目录：obox.exe 与运行时文件、`.theme/{light,dark}`、`extensions/{app,settings}`（已解压的系统扩展）。用户数据始终在 `%LOCALAPPDATA%\obox`（config.json、扩展存储、用户安装的 .oix），卸载不删。
+安装目录：obox.exe 与运行时文件、`themes/{light,dark}`（编译后的主题套件）、`extensions/{app,settings,management}`（已解压的系统扩展）。用户数据始终在 `%LOCALAPPDATA%\obox`（config.json、扩展存储、用户安装的 .oix），卸载不删。
+
+排障：运行日志在 `%LOCALAPPDATA%\obox\logs\obox.log`（1 MB × 3 份轮转）。启动首行记录程序目录与数据目录，随后记录主题根、两个扩展根、宿主启动参数，以及每个扩展的状态与来源；扩展没出来时先看这里，能直接看出扫的是哪个目录、哪个扩展是 failed 以及原因。
 
 静默安装：`obox-1.0.0-setup.exe /S /CURRENTUSER /D=目标目录`（或 `/ALLUSERS`）。卸载会删除程序文件、快捷方式与对应范围的注册表项，保留 `%LOCALAPPDATA%\obox` 下的用户数据。
 

@@ -242,7 +242,7 @@ class ModalComponent(Component):
         badge.setFixedSize(16, 16)
         badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
         badge.setStyleSheet(
-            f"background: {accent}; color: #ffffff; border-radius: 2px;"
+            f"background: {accent}; color: #ffffff; border-radius: {palette.RADIUS_CONTROL}px;"
             " font-size: 11px; font-weight: 700;"
         )
         title_row.addWidget(badge)

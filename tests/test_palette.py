@@ -7,7 +7,7 @@ from obox.ui import palette
 
 def test_defaults_present() -> None:
     palette.reset()
-    assert palette.ACCENT == "#2f6bee"
+    assert palette.ACCENT == "#4f72c4"
     assert palette.RADIUS_CARD == 2
     assert palette.CONTROL_HEIGHT == 32
 
@@ -23,11 +23,11 @@ def test_set_active_overrides_known_keys() -> None:
 def test_set_active_none_restores_defaults() -> None:
     palette.set_active({"ACCENT": "#000000"})
     palette.set_active(None)
-    assert palette.ACCENT == "#2f6bee"
+    assert palette.ACCENT == "#4f72c4"
 
 
 def test_current_returns_copy() -> None:
     palette.reset()
     snapshot = palette.current()
     snapshot["ACCENT"] = "#000000"
-    assert palette.ACCENT == "#2f6bee"
+    assert palette.ACCENT == "#4f72c4"

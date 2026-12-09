@@ -6,6 +6,7 @@ from obox.qt import QColor, QMouseEvent
 from obox.qt import QTest
 from obox.qt import QApplication, QWidget
 
+from obox.ui import palette
 from obox.ui.builder import Builder
 from obox.ui.component_protocol import REQUIRED_TAGS, validate_provider
 from obox.ui.parser import parse_fragment
@@ -197,7 +198,7 @@ def test_modal_variant_recolors_first_button(qapp) -> None:
     QTest.qWait(10)
     button = modal.widget.findChildren(ButtonWidget)[0]
     image = button.grab().toImage()
-    assert QColor.fromRgba(image.pixel(3, image.height() // 2)).name() == "#d93026"
+    assert QColor.fromRgba(image.pixel(3, image.height() // 2)).name() == "#b8554e"
 
 
 def test_button_set_variant_repaints(qapp) -> None:
@@ -211,4 +212,5 @@ def test_button_set_variant_repaints(qapp) -> None:
     picked = QColor.fromRgba(button.grab().toImage().pixel(36, 16)).name()
     assert plain != picked
     tint = QColor(picked)
-    assert tint.blue() > 200 and tint.red() < 90
+    assert abs(tint.hue() - QColor(palette.ACCENT).hue()) <= 6
+    assert tint.saturation() > 100

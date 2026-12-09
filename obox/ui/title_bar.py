@@ -28,7 +28,7 @@ class WindowButton(QPushButton):
         self._kind = kind
         self._muted = "#4e5969"
         self._active = "#1d2129"
-        self._danger = "#d93026"
+        self._danger = "#b8554e"
         self.setFixedSize(40, 30)
         self.setToolTip(tip)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -39,7 +39,7 @@ class WindowButton(QPushButton):
         self._kind = kind
         self.update()
 
-    def set_colors(self, muted: str, active: str, danger: str = "#d93026") -> None:
+    def set_colors(self, muted: str, active: str, danger: str = "#b8554e") -> None:
         self._muted = muted
         self._active = active
         self._danger = danger
@@ -138,7 +138,7 @@ class TitleBar(QWidget):
         }.get(kind, kind))
         return button
 
-    def set_button_colors(self, muted: str, active: str, danger: str = "#d93026") -> None:
+    def set_button_colors(self, muted: str, active: str, danger: str = "#b8554e") -> None:
         """窗口按钮的线条色与悬停底色，和侧栏图标配色解耦。"""
         for button in (self._min_button, self._max_button, self._close_button):
             button.set_colors(muted, active, danger)

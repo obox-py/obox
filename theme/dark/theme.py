@@ -1,4 +1,7 @@
-"""dark 套件的视觉参数：低饱和、去描边、舒展留白、细条滚动条。"""
+"""dark 套件的视觉参数：低饱和、扁平、舒展留白、细条滚动条。
+
+扁平口径：不使用投影；圆角只取 RADIUS_CONTROL / RADIUS_CARD；静态描边只取 LINE。
+"""
 
 from __future__ import annotations
 
@@ -8,28 +11,27 @@ SURFACE_MUTED = "#26282e"
 TEXT = "#f2f3f5"
 TEXT_MUTED = "#9aa0a6"
 LINE = "#31343b"
-ACCENT = "#5b8def"
+ACCENT = "#6e93d8"
 ACCENT_TEXT = "#ffffff"
-ACCENT_SOFT = "#243049"
+ACCENT_SOFT = "#2a3345"
 TITLE_MUTED = "#e5e6eb"
 TITLE_ACTIVE = "#ffffff"
-SLIDER_TRACK = "#454b55"
+SLIDER_TRACK = "#4a4f58"
 ICON_MUTED = "#9aa0a6"
-ICON_ACTIVE = "#5b8def"
+ICON_ACTIVE = "#6e93d8"
 CARD_SURFACE = "#1f2024"
 CARD_BORDER = "#31343b"
-DANGER = "#ef4444"
-SUCCESS = "#2ea121"
-WARNING = "#ff9a2e"
-INPUT_BORDER = "#3a3e46"
+DANGER = "#c4615d"
+SUCCESS = "#59a679"
+WARNING = "#d0a56c"
 PLACEHOLDER = "#6b7078"
 
+# 圆角唯一来源：组件与 QSS 都从这里取，不得写死像素
 RADIUS_CONTROL = 2
 RADIUS_CARD = 2
 CONTROL_HEIGHT = 32
 SPACING = {"margin": 20, "gap": 16, "control_height": CONTROL_HEIGHT}
 FONT_FAMILY = "HarmonyOS Sans SC"
-
 
 
 PALETTE = {
@@ -47,7 +49,6 @@ PALETTE = {
     "DANGER": DANGER,
     "SUCCESS": SUCCESS,
     "WARNING": WARNING,
-    "INPUT_BORDER": INPUT_BORDER,
     "PLACEHOLDER": PLACEHOLDER,
     "RADIUS_CONTROL": RADIUS_CONTROL,
     "RADIUS_CARD": RADIUS_CARD,

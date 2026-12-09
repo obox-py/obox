@@ -45,7 +45,7 @@ class NavItemWidget(QWidget):
             painter.setBrush(color(palette.ACCENT_SOFT))
             painter.drawRoundedRect(rect, palette.RADIUS_CONTROL, palette.RADIUS_CONTROL)
             painter.setBrush(color(palette.ACCENT))
-            painter.drawRoundedRect(QRect(0, 6, 3, self.height() - 12), 1, 1)
+            painter.drawRect(QRect(0, 6, 3, self.height() - 12))
         elif self.underMouse():
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(color(palette.SURFACE_MUTED))

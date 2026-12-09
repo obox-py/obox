@@ -281,6 +281,12 @@
     "zh-TW": "擴充功能未激活",
     "en-US": "Extensions not activated"
   },
+  "notify.extensions.missing": {
+    "zh-CN": "系统扩展目录缺失",
+    "zh-HK": "系統擴展目錄缺失",
+    "zh-TW": "系統擴充功能目錄缺失",
+    "en-US": "System extensions folder is missing"
+  },
   "notify.view.failed": {
     "zh-CN": "视图加载失败",
     "zh-HK": "檢視載入失败",

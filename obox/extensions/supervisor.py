@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import json
+import logging
 import os
 import sys
-import json
 import uuid
 from pathlib import Path
 from typing import Any
@@ -12,6 +13,8 @@ from typing import Any
 from obox.qt import QObject, QProcess, QTimer, Signal
 
 from ..core.ipc.server import IpcServer
+
+LOGGER = logging.getLogger(__name__)
 
 def _frozen() -> bool:
     if getattr(sys, "frozen", False) or "__compiled__" in globals():
@@ -153,18 +156,29 @@ class Supervisor(QObject):
                 host_args.append("--no-debug-wait")
         process.setArguments(host_args)
         _debug(f"spawn frozen={_IS_FROZEN} cmd={program} args={process.arguments()}")
+        LOGGER.info(
+            "宿主启动：program=%s 系统扩展=%s 用户扩展=%s",
+            program,
+            self._root / "extensions",
+            self._data_dir / "extensions",
+        )
         process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
-        process.errorOccurred.connect(lambda error: _debug(f"process error {error}"))
+        process.errorOccurred.connect(self._on_process_error)
         process.readyReadStandardOutput.connect(lambda: self._drain(process))
         process.finished.connect(self._on_finished)
         self._process = process
         process.start()
         self.state_changed.emit("starting", "正在启动扩展宿主")
 
+    def _on_process_error(self, error: Any) -> None:
+        _debug(f"process error {error}")
+        LOGGER.error("宿主进程错误：%s", error)
+
     def _drain(self, process: QProcess) -> None:
         text = bytes(process.readAllStandardOutput()).decode("utf-8", "replace").strip()
         if text:
             _debug(f"[host] {text}")
+            LOGGER.info("[host] %s", text)
             print(f"[host] {text}", file=sys.stderr)
 
     def _on_frame(self, frame: dict[str, Any]) -> None:
@@ -186,5 +200,6 @@ class Supervisor(QObject):
         delay = _RESTART_DELAYS_MS[min(self._restarts, len(_RESTART_DELAYS_MS) - 1)]
         self._restarts += 1
         _debug(f"host finished code={code} status={status}")
+        LOGGER.warning("宿主退出：code=%s status=%s", code, status)
         self.state_changed.emit("restarting", f"扩展宿主退出（{code}），{delay} 毫秒后重启")
         QTimer.singleShot(delay, self._spawn)

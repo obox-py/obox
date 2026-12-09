@@ -18,6 +18,7 @@ from obox.qt import (
     QWidget,
 )
 
+from . import palette
 from .icons import tinted_icon
 from .title_bar import TitleBar
 
@@ -89,20 +90,16 @@ class MainWindow(QWidget):
         super().showEvent(event)
         if not self._dwm_ready:
             self._dwm_ready = True
-            self._apply_dwm_shadow()
+            self._apply_dwm_flat()
 
-    def _apply_dwm_shadow(self) -> None:
-        """Windows 上补阴影与圆角；失败就退回普通无边框。"""
+    def _apply_dwm_flat(self) -> None:
+        """Windows 上把窗口钉成直角且不要系统投影；失败就退回普通无边框。"""
         try:
             hwnd = int(self.winId())
-
-            class Margins(ctypes.Structure):
-                _fields_ = [("left", ctypes.c_int), ("right", ctypes.c_int), ("top", ctypes.c_int), ("bottom", ctypes.c_int)]
-
-            ctypes.windll.dwmapi.DwmExtendFrameIntoClientArea(hwnd, ctypes.byref(Margins(1, 1, 1, 1)))
-            preference = ctypes.c_int(2)
+            # DWMWA_WINDOW_CORNER_PREFERENCE = 33，DWMWCP_DONOTROUND = 1
+            square = ctypes.c_int(1)
             ctypes.windll.dwmapi.DwmSetWindowAttribute(
-                hwnd, 33, ctypes.byref(preference), ctypes.sizeof(preference)
+                hwnd, 33, ctypes.byref(square), ctypes.sizeof(square)
             )
         except Exception:
             return
@@ -320,7 +317,7 @@ class MainWindow(QWidget):
         button.setFixedSize(40, 40)
         button.setCursor(Qt.CursorShape.PointingHandCursor)
         button.setStyleSheet(
-            "QPushButton { border: none; border-radius: 10px; }"
+            f"QPushButton {{ border: none; border-radius: {palette.RADIUS_CONTROL}px; }}"
             "QPushButton:hover { background: rgba(0, 0, 0, 0.05); }"
         )
         if icon_path and Path(icon_path).exists():

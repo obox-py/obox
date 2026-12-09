@@ -43,4 +43,4 @@ def test_stylesheet_comes_from_qss_file(qapp) -> None:
     assert qss.is_file()
     assert "{{ACCENT}}" in qss.read_text(encoding="utf-8")
     provider = create_ui_provider()
-    assert "#2f6bee" in provider.stylesheet
+    assert "#4f72c4" in provider.stylesheet

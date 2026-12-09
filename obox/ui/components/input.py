@@ -52,7 +52,7 @@ class InputComponent(Component):
             widget.setEchoMode(QLineEdit.EchoMode.Password)
         widget.setClearButtonEnabled(True)
         widget.setMinimumHeight(palette.CONTROL_HEIGHT)
-        widget.setStyleSheet(border_css(attrs, "all", palette.INPUT_BORDER) + f"border-radius: {palette.RADIUS_CONTROL}px;")
+        widget.setStyleSheet(border_css(attrs, "all", palette.LINE) + f"border-radius: {palette.RADIUS_CONTROL}px;")
         self._filters: list[_FocusFilter] = []
         return widget
 
@@ -102,7 +102,7 @@ class TextAreaComponent(Component):
         widget = QTextEdit()
         widget.setPlainText(attrs.get("value", ""))
         widget.setFixedHeight(int(attrs.get("height", "96")))
-        widget.setStyleSheet(border_css(attrs, "all", palette.INPUT_BORDER) + f"border-radius: {palette.RADIUS_CONTROL}px;")
+        widget.setStyleSheet(border_css(attrs, "all", palette.LINE) + f"border-radius: {palette.RADIUS_CONTROL}px;")
         return widget
 
     def text(self) -> str:

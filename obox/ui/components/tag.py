@@ -25,11 +25,13 @@ class TagComponent(Component):
         kind = attrs.get("type", "tag")
         if kind == "label":
             label.setStyleSheet(
-                f"border-radius: 2px; padding: 1px 8px; background: {palette.SURFACE_MUTED}; color: {palette.TEXT_MUTED};"
+                f"border-radius: {palette.RADIUS_CONTROL}px; padding: 1px 8px;"
+                f" background: {palette.SURFACE_MUTED}; color: {palette.TEXT_MUTED};"
             )
         else:
             label.setStyleSheet(
-                f"border-radius: 2px; padding: 1px 8px; background: {palette.ACCENT}; color: {palette.ACCENT_TEXT};"
+                f"border-radius: {palette.RADIUS_CONTROL}px; padding: 1px 8px;"
+                f" background: {palette.ACCENT}; color: {palette.ACCENT_TEXT};"
             )
         return label
 

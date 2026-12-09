@@ -187,7 +187,8 @@ class ChartComponent(Component):
         bar.setObjectName(f"{self.id}-toolbar-bar")
         bar.setFixedHeight(30)
         bar.setStyleSheet(
-            "QToolButton { background: transparent; border: none; border-radius: 4px; padding: 2px; }"
+            "QToolButton { background: transparent; border: none;"
+            f" border-radius: {palette.RADIUS_CONTROL}px; padding: 2px; }}"
             f"QToolButton:hover {{ background: {palette.SURFACE_MUTED}; }}"
             f"QToolButton:checked {{ background: {palette.ACCENT_SOFT}; }}"
         )

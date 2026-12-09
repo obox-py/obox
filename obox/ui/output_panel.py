@@ -160,7 +160,7 @@ class OutputPanel(QFrame):
         )
         self._channels.setStyleSheet(
             f"QComboBox {{ background: {palette.SURFACE}; color: {palette.TEXT};"
-            f" border: 1px solid {palette.INPUT_BORDER}; border-radius: {palette.RADIUS_CONTROL}px;"
+            f" border: 1px solid {palette.LINE}; border-radius: {palette.RADIUS_CONTROL}px;"
             f" padding: 2px 8px; }}"
         )
         self._clear.setStyleSheet(

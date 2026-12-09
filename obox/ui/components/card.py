@@ -42,8 +42,12 @@ class CardWidget(QWidget):
         # 让描边中心落在整数设备像素上，两侧抗锯齿对称，四边观感一致
         inset = round(0.5 * dpr) / dpr
         rect = QRectF(inset, inset, self.width() - 2 * inset, self.height() - 2 * inset)
-        fill = color(palette.ACCENT_SOFT) if self._selected else color(palette.CARD_SURFACE)
-        border = color(palette.ACCENT) if (self._selected or self.underMouse()) else color(palette.CARD_BORDER)
+        if self._selected:
+            fill, border = color(palette.ACCENT_SOFT), color(palette.ACCENT)
+        elif self.underMouse():
+            fill, border = color(palette.SURFACE_MUTED), color(palette.CARD_BORDER)
+        else:
+            fill, border = color(palette.CARD_SURFACE), color(palette.CARD_BORDER)
         pen = QPen(border)
         pen.setWidthF(1.0)
         painter.setPen(pen)
