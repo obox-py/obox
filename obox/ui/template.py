@@ -40,6 +40,7 @@ class Binding:
         scope: dict[str, Any],
         setter: str = "",
         translator: Any = None,
+        data: dict[str, Any] | None = None,
     ) -> None:
         self.component = component
         self.kind = kind
@@ -47,12 +48,12 @@ class Binding:
         self.scope = dict(scope)
         self.setter = setter
         self.translator = translator
+        self.data = dict(data or {})
         self.view: ViewHandle | None = None
 
     def apply(self) -> None:
-        merged = {**self.scope}
-        if self.view is not None:
-            merged = {**self.view.data, **self.scope}
+        base = self.view.data if self.view is not None else self.data
+        merged = {**base, **self.scope}
         try:
             value = evaluate(self.expression, merged)
         except Exception:
@@ -205,5 +206,6 @@ class ViewHandle:
     def refresh(self) -> None:
         for region in list(self.regions):
             region.refresh()
-        for binding in list(self.bindings):
+        for binding in list(self.builder.bindings):
+            binding.view = self
             binding.apply()

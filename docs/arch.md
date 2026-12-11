@@ -145,7 +145,7 @@ flowchart TB
 | 能力 | 核心职责 | 承载模块 | 主要依赖 |
 |---|---|---|---|
 | 界面框架 | 把 HTML 片段装配成原生控件，维护组件注册表与样式 | obox/ui | obox/api、PySide6 |
-| 模板引擎 | o-for/o-if 与值绑定、视图数据与局部更新 | obox/ui/{expr,template}.py | obox/ui |
+| 模板引擎 | o-for/o-if 与值绑定、视图数据与局部更新；绑定在装配完成与区域重建后各执行一次，结果里的 i18n 占位符随之替换 | obox/ui/{expr,template}.py | obox/ui |
 | 应用页 | 系统扩展 extensions/app 提供网格，obox 管理应用窗口 | obox/ui/app_window.py、obox/app.py | 扩展宿主、模板引擎 |
 | 设置 | 系统扩展 extensions/settings 渲染两栏设置页；obox 汇总内置项与扩展配置并持久化 | obox/app.py、obox/api/settings.py | 扩展宿主、模板引擎 |
 | Agent 技能 | .agents/skills 下四个技能与脚本，覆盖扩展、主题、界面验证、测试 | .agents/skills | scripts/、codespec |

@@ -83,6 +83,8 @@ class Builder:
             raise
         for component in self._created:
             component.attach(root)
+        for binding in list(self._bindings):
+            binding.apply()
         layout.addStretch(1)
         return root
 
@@ -131,7 +133,7 @@ class Builder:
             expression = _single_expression(text)
             if expression:
                 self._bindings.append(
-                    Binding(component, "text", expression, self._loop_scope(scope), translator=self.translator)
+                    Binding(component, "text", expression, self._loop_scope(scope), translator=self.translator, data=self.data)
                 )
         source = str(node.attrs.get("src") or "")
         for attribute, kind in (("value", "value"), ("checked", "checked")):
@@ -146,7 +148,7 @@ class Builder:
                 continue
             try:
                 self._bindings.append(
-                    Binding(component, kind, expression, self._loop_scope(scope), setter=pair[1], translator=self.translator)
+                    Binding(component, kind, expression, self._loop_scope(scope), setter=pair[1], translator=self.translator, data=self.data)
                 )
             except Exception:
                 continue
